@@ -139,7 +139,7 @@ body{overflow:auto}
 <header>
 <h1 id="ttl"></h1>
 <div class="tabs"><button class="btn on" id="m1">🎡 العجلة</button><button class="btn" id="m2">🔢 الأرقام</button><button class="btn" id="m3">🎤 Gameshow</button></div>
-<div class="tabs"><button class="btn p" id="inst" hidden>📲 تثبيت التطبيق</button><select id="lg" class="btn" title="Language" style="padding:8px 10px"><option value="ar">العربية</option><option value="ckb">کوردی</option><option value="en">English</option></select><button class="btn" id="setb">⚙️ الإعدادات</button><button class="btn" id="fs">⛶ ملء الشاشة</button></div>
+<div class="tabs"><select id="lg" class="btn" title="Language" style="padding:8px 10px"><option value="ar">العربية</option><option value="ckb">کوردی</option><option value="en">English</option></select><button class="btn" id="setb">⚙️ الإعدادات</button><button class="btn" id="fs">⛶ ملء الشاشة</button></div>
 </header>
 <main>
 <section class="panel" id="sb"></section>
@@ -238,7 +238,7 @@ const DT=[
 ['⏭ تمرير السؤال','⏭ Pass the question','⏭ تێپەڕاندنی پرسیار'],['🔀 حذف خيارين','🔀 Remove two options','🔀 لابردنی دوو بژاردە'],['📊 سؤال الجمهور','📊 Ask the audience','📊 پرسیار لە بینەران'],
 ['🎯 اختاروا المجال','🎯 Choose the domain','🎯 بوارەکە هەڵبژێرن'],['↩ المجالات','↩ Domains','↩ بوارەکان'],['🔢 اختاروا رقم السؤال','🔢 Choose a question number','🔢 ژمارەی پرسیارەکە هەڵبژێرن'],
 ['اختيارية (4 خيارات)','Multiple choice (4 options)','هەڵبژاردە (٤ بژاردە)'],['غير اختيارية (إجابة مفتوحة)','Open answer','وەڵامی کراوە'],
-['الفرص (المساعدات) في Gameshow','Lifelines in Gameshow','یارمەتیدەرەکان لە Gameshow'],['📲 تثبيت التطبيق','📲 Install app','📲 دامەزراندنی ئەپ'],['تعادل! 🤝','Tie! 🤝','یەکسان بوون! 🤝'],['لا أسئلة متاحة','No questions available','هیچ پرسیارێک بەردەست نییە'],
+['الفرص (المساعدات) في Gameshow','Lifelines in Gameshow','یارمەتیدەرەکان لە Gameshow'],['تعادل! 🤝','Tie! 🤝','یەکسان بوون! 🤝'],['لا أسئلة متاحة','No questions available','هیچ پرسیارێک بەردەست نییە'],
 ['لا يوجد ما يُتراجع عنه','Nothing to undo','هیچ شتێک نییە بۆ گەڕانەوە'],['إنهاء المسابقة وإعلان النتيجة؟','End the contest and announce the result?','پێشبڕکێکە کۆتایی پێبهێنم و ئەنجامەکە ڕابگەیەنم؟'],
 ['أضف مجموعة أولًا من الإعدادات','Add a group first from Settings','سەرەتا گروپێک لە ڕێکخستنەکان زیاد بکە'],['أضف مجموعة من الإعدادات','Add a group from Settings','گروپێک لە ڕێکخستنەکان زیاد بکە'],['أضف مجالًا من الإعدادات','Add a domain from Settings','بوارێک لە ڕێکخستنەکان زیاد بکە'],
 ['لا توجد أسئلة متاحة لهذه المجموعة','No questions available for this group','هیچ پرسیارێک بۆ ئەم گروپە بەردەست نییە'],['لا توجد أسئلة — أضفها من الإعدادات','No questions — add them from Settings','هیچ پرسیارێک نییە — لە ڕێکخستنەکان زیادیان بکە'],
@@ -431,9 +431,6 @@ $('#sclose').onclick=()=>{$('#sm').classList.remove('on');save();ui()};
 document.fonts&&document.fonts.ready.then(draw);
 ui();initLang();
 /* ===== PWA ===== */
-let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('#inst').hidden=false});
-$('#inst').onclick=async()=>{if(!DP)return;DP.prompt();try{await DP.userChoice}catch(_){}DP=null;$('#inst').hidden=true};
-addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
